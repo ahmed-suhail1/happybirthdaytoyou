@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Pickaxe Pro · Apple</title>
+    <!-- Simple, clean, Apple-style minimalism -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #ffffff;
+            color: #1d1d1f;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            padding: 0 16px 40px;
+        }
+
+        /* Mobile-first container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Apple-style top nav (just for vibe) */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6e6e73;
+            border-bottom: 1px solid #e8e8ed;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            background: #1d1d1f;
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Hero image area — our "product" */
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .pickaxe-art {
+            background: #f5f5f7;
+            border-radius: 40px;
+            padding: 32px 20px 20px;
+            margin-bottom: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .pickaxe-art svg {
+            max-width: 220px;
+            width: 80%;
+            height: auto;
+            display: block;
+            margin: 0 auto 8px;
+            filter: drop-shadow(0 20px 15px rgba(0,0,0,0.05));
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin: 8px 0 4px;
+        }
+
+        .hero .subhead {
+            font-size: 22px;
+            font-weight: 400;
+            color: #86868b;
+            margin-bottom: 16px;
+        }
+
+        .price-tag {
+            font-size: 20px;
+            font-weight: 500;
+            color: #1d1d1f;
+            margin: 12px 0 6px;
+        }
+
+        .choc-equivalent {
+            font-size: 16px;
+            color: #6e6e73;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Feature grid - mobile stacked */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin: 40px 0 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 0 8px;
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .feature-desc {
+            font-size: 16px;
+            color: #424245;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .footnote-legal {
+            font-size: 15px;
+            color: #86868b;
+            text-align: center;
+            margin: 32px 0 24px;
+            border-top: 1px solid #e8e8ed;
+            padding-top: 24px;
+        }
+
+        /* Calculator card — the chocolate joke */
+        .calculator-card {
+            background: #f5f5f7;
+            border-radius: 24px;
+            padding: 24px 20px;
+            margin: 32px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .calculator-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .calculator-card p {
+            color: #6e6e73;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .input-group input {
+            width: 100%;
+            max-width: 260px;
+            padding: 14px 16px;
+            font-size: 18px;
+            border: 1px solid #d2d2d7;
+            border-radius: 16px;
+            background: white;
+            text-align: center;
+            font-weight: 500;
+            -webkit-appearance: none;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #0071e3;
+        }
+
+        .apple-button {
+            background: #0071e3;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 28px;
+            font-size: 17px;
+            font-weight: 500;
+            width: 100%;
+            max-width: 260px;
+            margin: 8px auto;
+            cursor: pointer;
+            transition: background 0.2s;
+            -webkit-appearance: none;
+            box-shadow: 0 2px 8px rgba(0,113,227,0.2);
+        }
+
+        .apple-button:active {
+            background: #005bbf;
+        }
+
+        .result-area {
+            margin-top: 20px;
+            padding: 16px;
+            background: white;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 500;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e8e8ed;
+        }
+
+        .birthday-banner {
+            background: #1d1d1f;
+            color: white;
+            text-align: center;
+            padding: 16px 12px;
+            border-radius: 60px;
+            margin: 32px 0 12px;
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        .tiny-note {
+            font-size: 18px;
+            color: #86868b;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        a, a:visited {
+            color: #0071e3;
+            text-decoration: none;
+        }
+
+        /* small touch for mining humor */
+        .mining-jargon {
+            background: #f5f5f7;
+            border-radius: 30px;
+            padding: 3px 12px;
+            display: inline-block;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Apple-style header -->
+    <div class="top-bar">
+        <span class="logo"> Pickaxe</span>
+        <span class="badge">New</span>
+    </div>
+
+    <!-- Hero Product -->
+    <div class="hero">
+        <div class="pickaxe-art">
+            <!-- MS Paint energy but vector: a sleek pickaxe with an Apple twist -->
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Handle: brushed aluminum look -->
+                <rect x="88" y="40" width="24" height="120" rx="10" fill="#A0A0A5" />
+                <rect x="92" y="44" width="16" height="112" rx="6" fill="#D6D6DC" />
+                <!-- subtle shine line -->
+                <line x1="100" y1="50" x2="100" y2="150" stroke="#F0F0F5" stroke-width="2" stroke-linecap="round"/>
+                <!-- Pickaxe head (metallic, refined) -->
+                <path d="M40 100 L88 80 L112 80 L160 100 L112 120 L88 120 L40 100 Z" fill="#8E8E93" stroke="#636366" stroke-width="2"/>
+                <path d="M44 100 L88 84 L108 84 L156 100 L108 116 L88 116 L44 100 Z" fill="#C6C6C8"/>
+                <!-- The "M3" chip detail etched on head -->
+                <text x="100" y="106" font-family="-apple-system, BlinkMacSystemFont" font-size="14" font-weight="700" fill="#3A3A3C" text-anchor="middle">M3</text>
+                <!-- Chocolate drip detail (the joke) -->
+                <path d="M154 102 Q160 115 152 118" stroke="#4A2C1B" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <circle cx="153" cy="120" r="3" fill="#4A2C1B"/>
+                <!-- Apple logo tiny on the handle -->
+                <text x="100" y="165" font-size="12" fill="#86868B" text-anchor="middle"></text>
+            </svg>
+        </div>
+        <h1>Pickaxe Pro</h1>
+        <div class="subhead">Your pick just got picked.</div>
+        <div class="price-tag">From $1299</div>
+        <div class="choc-equivalent">or 4,329 chocolate bars*</div>
+        <div class="mining-jargon">✦ M3 chip inside ✦</div>
+    </div>
+
+    <!-- Features (Apple style) -->
+    <div class="features">
+        <div class="feature-item">
+            <div class="feature-icon">⛏️⚡</div>
+            <div class="feature-title">Geological Intelligence.</div>
+            <div class="feature-desc">Powered by the new M3 chip (M for Metamorphic). 47‑core Neural Engine analyzes rock density before you swing. Alerts only if vein contains &gt;12% cocoa butter equivalents.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🍫🌱</div>
+            <div class="feature-title">Carbon Neutral. Chocolate Positive.</div>
+            <div class="feature-desc">Forged from 100% recycled MacBook logic boards. For every ton of ore mined, we donate one (1) Hershey's Kiss to the miner. That's you. You're the miner.</div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📱🔊</div>
+            <div class="feature-title">Haptic Feedback.</div>
+            <div class="feature-desc">Taptic Engine in the handle. A gentle tap confirms mineral composition. Or when a chocolate vein is near. (Actually just a vibration motor from an iPhone 6s.)</div>
+        </div>
+    </div>
+
+    <!-- The Chocolate Savings Calculator (joke interactive) -->
+    <div class="calculator-card">
+        <h3>🍫 Chocolate Sacrifice Calculator</h3>
+        <p>How many truffles must you resist to afford that Apple gear?</p>
+        <div class="input-group">
+            <label for="targetPrice">Target Apple product price ($)</label>
+            <input type="number" id="targetPrice" placeholder="e.g., 1199" value="1199" min="1" step="1" inputmode="numeric">
+        </div>
+        <button class="apple-button" id="calculateBtn">Calculate mining debt</button>
+        <div class="result-area" id="resultDisplay">
+            Ready to dig.
+        </div>
+        <div style="margin-top: 12px; font-size: 14px; color: #6e6e73;">
+            *Lindt truffle basis: $1.42/truffle · Ore grade: 0.8 kg/ton
+        </div>
+    </div>
+
+    <!-- Birthday message / footer joke -->
+    <div class="birthday-banner">
+        🎂 HAPPY BIRTHDAY, ENGINEER 🎂
+    </div>
+
+    <div class="footnote-legal">
+        Pickaxe Pro does not actually mine chocolate. Chocolate is a bean, not a mineral.<br>
+        You should know this. You're the mining engineer.<br>
+        <span style="display: block; margin-top: 10px;">Available in Space Gray, Silver, and <strong>Chocolate Gold</strong> (fingerprints sold separately).</span>
+    </div>
+    <div class="tiny-note">
+        Assembled in iMines · 1 year limited warranty · This is a birthday gift from Qais (your gamble cousin) · 
+        <a href="#" id="secretMessage">💰</a>
+    </div>
+</div>
+
+<script>
+    (function(){
+        "use strict";
+
+        // Chocolate calculator: humor with mining twist
+        const TRUFFLE_PRICE = 1.42;        // USD per Lindt ball approx
+        const ORE_PER_TON_CHOCOLATE = 0.8;  // kg of chocolate per metric ton? joke factor
+
+        const calculateBtn = document.getElementById('calculateBtn');
+        const targetInput = document.getElementById('targetPrice');
+        const resultDiv = document.getElementById('resultDisplay');
+
+        // Additional fun inside jokes
+        const secretLink = document.getElementById('secretMessage');
+        
+        function formatNumber(num) {
+            return Math.round(num).toLocaleString();
+        }
+
+        function calculateResistance() {
+            let price = parseFloat(targetInput.value);
+            if (isNaN(price) || price <= 0) {
+                price = 1199; // default MacBook Air-ish
+                targetInput.value = price;
+            }
+            
+            // How many truffles equivalent
+            const truffleCount = price / TRUFFLE_PRICE;
+            // Mining effort: how many tons of "chocolate ore" to get that much chocolate?
+            // we pretend you get 0.8kg per ton, convert to truffle weight? let's just be absurd.
+            const kgChocolateNeeded = truffleCount * 0.012;  // avg Lindt ball ~12g
+            const tonsOre = kgChocolateNeeded / ORE_PER_TON_CHOCOLATE;
+            
+            // Random humorous messages based on price
+            let message = '';
+            if (price >= 3000) {
+                message = `💰 ${formatNumber(truffleCount)} truffles? That's a Vision Pro level of sacrifice.`;
+            } else if (price >= 1500) {
+                message = `🍫 You must resist ${formatNumber(truffleCount)} Lindt truffles. That's ${Math.round(tonsOre)} metric tons of ore.`;
+            } else {
+                message = `😋 Only ${formatNumber(truffleCount)} truffles? Easy. But you still owe the mine ${Math.round(tonsOre)} tons of chocolate ore.`;
+            }
+
+            // Extra mining joke
+            const punchlines = [
+                "Get back to the face, engineer.",
+                "Your MacBook awaits. So does the overburden.",
+                "Geostatistics say: buy the pickaxe first.",
+                "Remember: chocolate is not a mineral. But it IS motivation.",
+                "Tim Cook approves this mining operation."
+            ];
+            const randomJoke = punchlines[Math.floor(Math.random() * punchlines.length)];
+            
+            resultDiv.innerHTML = `${message}<br><span style="font-size:15px; color:#6e6e73;">⚒️ ${randomJoke}</span>`;
+        }
+
+        calculateBtn.addEventListener('click', calculateResistance);
+        
+        // Allow Enter key in input
+        targetInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') {
+                e.preventDefault();
+                calculateResistance();
+            }
+        });
+
+        // Secret message click (tiny link)
+        secretLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            resultDiv.innerHTML = `🎁 You found the secret drift: <br> "Happy birthday nigga! I'd buy you a MacBook, but I coded you this instead. Let's mine some chocolate soon in File market." <br> ⛏️🍫`;
+        });
+
+        // Pre-calc on page load to show something funny
+        window.addEventListener('DOMContentLoaded', () => {
+            // set a funny default result
+            setTimeout(() => {
+                calculateResistance();
+            }, 100);
+        });
+
+        // Mobile tap highlight fix
+    })();
+</script>
+
+<!-- tiny style for secret link -->
+<style>
+    #secretMessage {
+        text-decoration: none;
+        font-size: 18px;
+        margin-left: 6px;
+    }
+    .result-area {
+        word-break: break-word;
+    }
+    input[type="number"] {
+        -moz-appearance: textfield;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+</body>
+</html>
